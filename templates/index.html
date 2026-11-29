@@ -11,21 +11,22 @@
     <style>
         /* ====== المتغيرات العامة ====== */
         :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --primary-light: #dbeafe;
-            --primary-gradient: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-            --bg: #f1f5f9;
-            --bg-2: #e2e8f0;
+            --primary: #db2777;
+            --primary-dark: #be185d;
+            --primary-light: #fce7f3;
+            --primary-rgb: 219, 39, 119;
+            --primary-gradient: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+            --bg: #f8fafc;
+            --bg-2: #f1f5f9;
             --card: #ffffff;
             --text: #0f172a;
             --text-2: #64748b;
             --border: #e2e8f0;
             --sidebar-bg: #ffffff;
             --sidebar-text: #1e293b;
-            --topbar-bg: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            --topbar-bg: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
             --topbar-text: #ffffff;
-            --green: #10b981;
+            --green: #16a34a;
             --red: #ef4444;
             --yellow: #f59e0b;
             --purple: #8b5cf6;
@@ -36,20 +37,25 @@
         }
 
         html[data-theme="dark"] {
-            --primary: #3b82f6;
-            --primary-dark: #2563eb;
-            --primary-light: #1e3a8a;
-            --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            --primary: #ec4899;
+            --primary-dark: #db2777;
+            --primary-light: rgba(236, 72, 153, 0.16);
+            --primary-rgb: 236, 72, 153;
+            --primary-gradient: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
             --bg: #0f172a;
-            --bg-2: #1e293b;
-            --card: #1e293b;
-            --text: #f1f5f9;
+            --bg-2: #16213e;
+            --card: #1a2338;
+            --text: #e8ebf5;
             --text-2: #94a3b8;
-            --border: #334155;
-            --sidebar-bg: #1e293b;
-            --sidebar-text: #f1f5f9;
-            --topbar-bg: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            --topbar-text: #f1f5f9;
+            --border: #2a3550;
+            --sidebar-bg: #16213e;
+            --sidebar-text: #cbd5e1;
+            --topbar-bg: #0f172a;
+            --topbar-text: #ffffff;
+            --green: #22c55e;
+            --red: #ef4444;
+            --yellow: #f59e0b;
+            --purple: #8b5cf6;
             --shadow-md: 0 4px 12px rgba(0,0,0,0.3);
             --shadow-lg: 0 10px 30px rgba(0,0,0,0.4);
         }
@@ -255,7 +261,7 @@
         .sidebar .nav-links li a.active {
             background: var(--primary-gradient);
             color: #ffffff;
-            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+            box-shadow: 0 8px 20px rgba(var(--primary-rgb), 0.35);
         }
         .sidebar .nav-links li a.active::before {
             transform: scaleY(1);
@@ -326,7 +332,7 @@
             border-radius: 12px;
             font-size: 1.05rem;
             font-weight: 800;
-            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+            box-shadow: 0 8px 20px rgba(var(--primary-rgb), 0.3);
             letter-spacing: 0.3px;
         }
 
@@ -391,7 +397,7 @@
             background: var(--card);
             color: var(--text);
             border-color: var(--primary);
-            box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.15);
+            box-shadow: 0 0 0 5px rgba(var(--primary-rgb), 0.15);
             outline: none;
         }
         .form-control::placeholder {
@@ -409,13 +415,13 @@
             font-weight: 800;
             font-size: 1.05rem;
             transition: all 0.25s;
-            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+            box-shadow: 0 6px 16px rgba(var(--primary-rgb), 0.3);
             letter-spacing: 0.3px;
         }
         .btn-primary-custom:hover {
             color: #fff;
             transform: translateY(-3px);
-            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.45);
+            box-shadow: 0 10px 24px rgba(var(--primary-rgb), 0.45);
         }
         .btn-primary-custom:active {
             transform: translateY(-1px);
@@ -443,6 +449,17 @@
             transform: translateY(-2px);
         }
 
+        .btn-soft.import-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 0;
+            cursor: pointer;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
         .btn-danger-soft {
             background: rgba(239, 68, 68, 0.1);
             border: 2px solid rgba(239, 68, 68, 0.25);
@@ -461,8 +478,8 @@
         }
 
         .btn-edit-soft {
-            background: rgba(37, 99, 235, 0.1);
-            border: 2px solid rgba(37, 99, 235, 0.25);
+            background: rgba(var(--primary-rgb), 0.1);
+            border: 2px solid rgba(var(--primary-rgb), 0.25);
             color: var(--primary);
             padding: 10px 16px;
             border-radius: 10px;
@@ -474,7 +491,7 @@
             background: var(--primary);
             color: #fff;
             transform: scale(1.08);
-            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+            box-shadow: 0 6px 16px rgba(var(--primary-rgb), 0.35);
         }
 
         /* ====== الإحصائيات ====== */
@@ -523,7 +540,7 @@
             transform: scale(1.1) rotate(-5deg);
         }
         .stat-icon.violet {
-            background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(37, 99, 235, 0.05));
+            background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.15), rgba(var(--primary-rgb), 0.05));
             color: var(--primary);
         }
         .stat-icon.green {
@@ -535,11 +552,11 @@
             color: var(--red);
         }
         .stat-icon.yellow {
-            background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(37, 99, 235, 0.05));
+            background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.15), rgba(var(--primary-rgb), 0.05));
             color: var(--yellow);
         }
         .stat-icon.blue {
-            background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(37, 99, 235, 0.05));
+            background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.15), rgba(var(--primary-rgb), 0.05));
             color: var(--primary);
         }
         .stat-num {
@@ -610,11 +627,11 @@
             font-weight: 800;
             letter-spacing: 0.2px;
         }
-        .tag.violet { background: rgba(37, 99, 235, 0.12); color: var(--primary); }
+        .tag.violet { background: rgba(var(--primary-rgb), 0.12); color: var(--primary); }
         .tag.green { background: rgba(16, 185, 129, 0.12); color: var(--green); }
         .tag.red { background: rgba(239, 68, 68, 0.12); color: var(--red); }
         .tag.yellow { background: rgba(245, 158, 11, 0.12); color: var(--yellow); }
-        .tag.blue { background: rgba(37, 99, 235, 0.12); color: var(--primary); }
+        .tag.blue { background: rgba(var(--primary-rgb), 0.12); color: var(--primary); }
 
         /* ====== التنبيهات ====== */
         .alert-custom {
@@ -811,7 +828,136 @@
             .top-bar .user-info span { display: none; }
             .top-bar .user-info img { width: 40px; height: 40px; }
         }
+        /* ====== نمط لوحة داكنة جديدة (مطابق للتصميم المرجعي) ====== */
+        html[data-theme="dark"] .page-header h4 {
+            background: none;
+            -webkit-text-fill-color: var(--text);
+            color: var(--text);
+        }
+        html[data-theme="dark"] .sidebar .nav-links li a.active {
+            background: rgba(236, 72, 153, 0.12);
+            color: var(--primary);
+            box-shadow: none;
+        }
+        html[data-theme="dark"] .sidebar .nav-links li a.active i {
+            color: var(--primary);
+        }
+        html[data-theme="dark"] .tbl thead {
+            background: var(--bg-2);
+        }
+        html[data-theme="dark"] .tbl thead th {
+            color: var(--text-2);
+        }
+
+        /* ====== مخططات الصفحة الرئيسية ====== */
+        .chart-card { padding: 24px; height: 100%; margin-bottom: 0; }
+        .chart-card .panel-title { font-size: 1.1rem; margin-bottom: 20px; padding-bottom: 14px; }
+        .chart-card .panel-title i { width: 34px; height: 34px; font-size: 1.1rem; }
+        .bar-track { height: 12px; background: var(--bg); border-radius: 8px; overflow: hidden; }
+        .bar-fill { height: 100%; background: var(--primary-gradient); border-radius: 8px; transition: width 0.8s; }
+        .bar-fill.yellow { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .donut-wrap { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+        .donut { width: 130px; height: 130px; border-radius: 50%; position: relative; flex-shrink: 0; }
+        .donut::after { content: ''; position: absolute; inset: 14px; background: var(--card); border-radius: 50%; }
+        .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 1; font-weight: 900; }
+        .donut-center span { font-size: 1.5rem; color: var(--text); }
+        .donut-center small { font-size: 0.8rem; color: var(--text-2); }
+        .legend { display: flex; flex-direction: column; gap: 10px; font-weight: 700; }
+        .legend .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-left: 8px; vertical-align: middle; }
+        .legend .dot.green { background: var(--green); }
+        .legend .dot.red { background: var(--red); }
+        .year-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+        .year-grid-vertical { grid-template-columns: 1fr; }
+        .year-panel { padding: 28px; margin-bottom: 0; }
+        .year-item { display: flex; align-items: center; gap: 14px; padding: 16px; border: 2px solid var(--border); border-radius: 14px; background: var(--bg); }
+        .year-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+        .year-icon.green { background: rgba(34, 197, 94, 0.15); color: var(--green); }
+        .year-icon.blue { background: rgba(var(--primary-rgb), 0.15); color: var(--primary); }
+        .year-icon.yellow { background: rgba(245, 158, 11, 0.15); color: var(--yellow); }
+        .year-val { font-size: 1.25rem; font-weight: 900; }
+        .year-lbl { font-size: 0.9rem; color: var(--text-2); font-weight: 600; }
+
+        /* ====== الملف الشخصي والإعدادات ====== */
+        .profile-head { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+        .profile-avatar { width: 96px; height: 96px; border-radius: 50%; border: 3px solid var(--primary); box-shadow: 0 6px 20px rgba(var(--primary-rgb), 0.3); object-fit: cover; }
+        .profile-name { font-size: 1.5rem; font-weight: 900; }
+        .profile-role { display: inline-block; margin-top: 6px; padding: 4px 14px; border-radius: 20px; background: var(--primary-light); color: var(--primary); font-weight: 800; font-size: 0.9rem; }
+        .profile-email { color: var(--text-2); font-weight: 600; margin-top: 6px; direction: ltr; }
+        .form-control-color { padding: 6px; cursor: pointer; }
+
+        /* ====== طيّ / إخفاء القائمة الجانبية ====== */
+        .top-bar .sidebar-toggle {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: #fff;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: background 0.25s, transform 0.2s;
+        }
+        .top-bar .sidebar-toggle:hover {
+            background: rgba(255,255,255,0.25);
+            transform: scale(1.05);
+        }
+        main.main-content { transition: margin-right 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+        header.top-bar { transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+        @media (min-width: 993px) {
+            body.sidebar-hidden .sidebar { transform: translateX(100%); }
+            body.sidebar-hidden main.main-content { margin-right: 0; }
+            body.sidebar-hidden header.top-bar { right: 0; }
+        }
+        @media (max-width: 992px) {
+            .top-bar .sidebar-toggle { display: none; }
+        }
+
+        /* ====== الطباعة / PDF ====== */
+        .print-only { display: none; }
+        @media print {
+            .sidebar, .top-bar, .logout-link, .toast, .modal-overlay,
+            #themeToggle, .sidebar-toggle, .menu-toggle, .no-print,
+            .btn-soft, .btn-primary-custom, .btn-danger-soft, .btn-edit-soft,
+            form, input, select, .import-btn { display: none !important; }
+            body { background: #fff !important; color: #000 !important; font-size: 13px; }
+            main.main-content { margin: 0 !important; padding: 12px !important; }
+            .panel { border: 1px solid #ccc !important; box-shadow: none !important; padding: 14px !important; background: #fff !important; margin-bottom: 14px !important; }
+            .panel-title { color: #000 !important; border-color: #ddd !important; }
+            .tbl { color: #000 !important; }
+            .tbl thead { background: #eee !important; }
+            .tbl thead th { color: #000 !important; text-transform: none !important; }
+            .tbl tbody td { color: #000 !important; }
+            .tbl tbody tr:hover { background: transparent !important; transform: none !important; }
+            .page-header { border-color: #ddd !important; }
+            .page-header h4 { background: none !important; -webkit-text-fill-color: #000 !important; color: #000 !important; }
+            .badge-title { background: #eee !important; color: #000 !important; box-shadow: none !important; }
+            .print-only { display: block !important; }
+            .stat { border: 1px solid #ccc !important; box-shadow: none !important; background: #fff !important; }
+            .stat-num, .stat-lbl { color: #000 !important; }
+        }
     </style>
+    {% if theme_custom %}
+    <style id="siteTheme">
+        :root {
+            --primary: {{ c_primary }};
+            --primary-dark: {{ c_primary_dark }};
+            --primary-rgb: {{ c_primary_rgb }};
+            --primary-gradient: linear-gradient(135deg, {{ c_primary }} 0%, {{ c_primary_dark }} 100%);
+            --green: {{ c_accent }};
+            --topbar-bg: linear-gradient(135deg, {{ c_primary }} 0%, {{ c_primary_dark }} 100%);
+        }
+        html[data-theme="dark"] {
+            --primary: {{ c_primary }};
+            --primary-dark: {{ c_primary_dark }};
+            --primary-rgb: {{ c_primary_rgb }};
+            --primary-gradient: linear-gradient(135deg, {{ c_primary }} 0%, {{ c_primary_dark }} 100%);
+            --green: {{ c_accent }};
+        }
+    </style>
+    {% endif %}
 </head>
 <body>
 
@@ -821,13 +967,16 @@
             <button class="menu-toggle" id="menuToggle">
                 <i class="bi bi-list"></i>
             </button>
+            <button class="sidebar-toggle" id="sidebarToggle" title="إخفاء / إظهار القائمة">
+                <i class="bi bi-layout-sidebar-reverse" id="sidebarToggleIcon"></i>
+            </button>
             <h5 class="mb-0 fw-bold">{{ title }}</h5>
         </div>
         <div class="d-flex align-items-center gap-3">
-            <div class="user-info">
-                <span>Admin</span>
-                <img src="https://ui-avatars.com/api/?name=Admin&background=2563eb&color=fff&bold=true" alt="User">
-            </div>
+            <a class="user-info" href="/profile" style="text-decoration:none;">
+                <span>{{ admin_name }}</span>
+                <img src="{{ admin_avatar or ('https://ui-avatars.com/api/?name=' ~ (admin_name|replace(' ', '+')) ~ '&background=ec4899&color=fff&bold=true') }}" alt="User">
+            </a>
             <button id="themeToggle" title="تبديل الوضع">
                 <i class="bi bi-moon-stars" id="themeIcon"></i>
             </button>
@@ -842,8 +991,8 @@
                     data-light="{{ logo_light }}" data-dark="{{ logo_dark }}">
             </div>
             <div class="brand-text">
-                <h5>Tenx Plus School</h5>
-                <span>Dashboard</span>
+                <h5>{{ site_name }}</h5>
+                <span>{{ brand_sub }}</span>
             </div>
         </div>
         <ul class="nav-links">
@@ -854,6 +1003,12 @@
             <li><a href="/grades" class="{{ 'active' if page == 'grades' else '' }}"><i class="bi bi-clipboard-data-fill"></i> الدرجات</a></li>
             <li><a href="/attendance" class="{{ 'active' if page == 'attendance' else '' }}"><i class="bi bi-check2-square"></i> الحضور</a></li>
             <li><a href="/reports" class="{{ 'active' if page == 'reports' else '' }}"><i class="bi bi-file-earmark-bar-graph-fill"></i> التقارير</a></li>
+            <li><a href="/profile" class="{{ 'active' if page == 'profile' else '' }}"><i class="bi bi-person-circle"></i> الملف الشخصي</a></li>
+            <li><a href="/settings" class="{{ 'active' if page == 'settings' else '' }}"><i class="bi bi-gear-fill"></i> الإعدادات</a></li>
+            <li><a href="/activity" class="{{ 'active' if page == 'activity' else '' }}"><i class="bi bi-clock-history"></i> سجل النشاط</a></li>
+            {% for s in custom_sections %}
+            <li><a href="/sections/{{ s.id }}" class="{{ 'active' if page == 'custom_section' and section and section.id == s.id else '' }}"><i class="bi {{ s.icon }}"></i> {{ s.name }}</a></li>
+            {% endfor %}
         </ul>
         <div class="logout-link">
             <a href="#" id="logoutBtn"><i class="bi bi-box-arrow-right"></i> تسجيل الخروج</a>
@@ -863,18 +1018,27 @@
     <!-- ====== المحتوى الرئيسي ====== -->
     <main class="main-content">
 
+        <div class="print-only" style="margin-bottom: 14px;">
+            <h3 style="margin: 0;">{{ site_name }}</h3>
+            <div style="color: #555;">{{ title }}</div>
+        </div>
+
         <div class="page-header">
             <h4>{{ title }}</h4>
-            <span class="badge-title">{{ title }}</span>
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge-title">{{ title }}</span>
+                <button class="btn-soft no-print" id="printBtn" type="button" title="طباعة / حفظ PDF"><i class="bi bi-file-earmark-pdf"></i> PDF</button>
+            </div>
         </div>
 
         {% if page == 'home' %}
         <div id="homeView">
+            <!-- بطاقات الإحصاء السريع -->
             <div class="row g-4 mb-4">
                 <div class="col-6 col-lg-3">
                     <div class="stat">
                         <div class="stat-icon violet"><i class="bi bi-people-fill"></i></div>
-                        <div><div class="stat-num" id="stStudents">—</div><div class="stat-lbl">الطلاب</div></div>
+                        <div><div class="stat-num" id="stStudents">—</div><div class="stat-lbl">عدد الطلاب</div></div>
                     </div>
                 </div>
                 <div class="col-6 col-lg-3">
@@ -896,23 +1060,54 @@
                     </div>
                 </div>
             </div>
+
+            <!-- الصف الرئيسي: الرسوم البيانية (يسار) + بيانات العام الدراسي (يمين) -->
             <div class="row g-4">
-                <div class="col-md-6">
-                    <div class="stat">
-                        <div class="stat-icon yellow"><i class="bi bi-calendar3"></i></div>
-                        <div><div class="stat-num" id="stClasses">—</div><div class="stat-lbl">الحصص</div></div>
+                <div class="col-xl-8 order-xl-2">
+                    <div class="row g-4">
+                        <div class="col-md-6 col-xl-4">
+                            <div class="panel chart-card">
+                                <div class="panel-title"><i class="bi bi-people-fill"></i> توزيع الطلاب حسب الصف</div>
+                                <div id="gradeDist"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-xl-4">
+                            <div class="panel chart-card">
+                                <div class="panel-title"><i class="bi bi-check2-square"></i> حضور اليوم مقابل الغياب</div>
+                                <div id="attChart"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-xl-4">
+                            <div class="panel chart-card">
+                                <div class="panel-title"><i class="bi bi-bar-chart-fill"></i> مؤشرات عامة</div>
+                                <div id="genChart"></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="col-md-6">
-                    <div class="stat">
-                        <div class="stat-icon violet"><i class="bi bi-clipboard-data-fill"></i></div>
-                        <div><div class="stat-num" id="stGrades">—</div><div class="stat-lbl">الدرجات المسجلة</div></div>
+                <div class="col-xl-4 order-xl-1">
+                    <div class="panel year-panel h-100">
+                        <div class="panel-title"><i class="bi bi-calendar3"></i> بيانات العام الدراسي</div>
+                        <div class="year-grid year-grid-vertical">
+                            <div class="year-item">
+                                <div class="year-icon green"><i class="bi bi-calendar-check-fill"></i></div>
+                                <div><div class="year-val" id="yYear">—</div><div class="year-lbl">بداية العام</div></div>
+                            </div>
+                            <div class="year-item">
+                                <div class="year-icon green"><i class="bi bi-check2-square"></i></div>
+                                <div><div class="year-val" id="yAtt">—</div><div class="year-lbl">مرات أخذ الغياب</div></div>
+                            </div>
+                            <div class="year-item">
+                                <div class="year-icon blue"><i class="bi bi-clipboard-data-fill"></i></div>
+                                <div><div class="year-val" id="yGrades">—</div><div class="year-lbl">مرات تسجيل الدرجات</div></div>
+                            </div>
+                            <div class="year-item">
+                                <div class="year-icon yellow"><i class="bi bi-collection-fill"></i></div>
+                                <div><div class="year-val" id="yClasses">—</div><div class="year-lbl">مجموع الحصص</div></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="panel mt-4">
-                <div class="panel-title"><i class="bi bi-bar-chart-fill"></i> توزيع الطلاب حسب الصف</div>
-                <div id="gradeDist"></div>
             </div>
         </div>
         {% endif %}
@@ -957,6 +1152,10 @@
                 <div class="d-flex gap-2 flex-wrap">
                     <input type="text" class="form-control" id="sSearch" placeholder="بحث بالاسم أو الهاتف" style="width: 280px;">
                     <button class="btn-soft" id="exportStudentsBtn"><i class="bi bi-download"></i> تصدير CSV</button>
+                    <label class="btn-soft import-btn" dir="rtl"><i class="bi bi-upload"></i> استيراد CSV
+                        <input type="file" id="importStudentsFile" accept=".csv" style="display:none;">
+                    </label>
+                    <a class="btn-soft" href="/api/template/students" style="text-decoration:none;"><i class="bi bi-file-earmark-text"></i> نموذج</a>
                 </div>
             </div>
             <div class="table-wrap">
@@ -1017,7 +1216,13 @@
         <div class="panel">
             <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
                 <div class="panel-title mb-0"><i class="bi bi-person-badge-fill"></i> قائمة المعلمين</div>
-                <button class="btn-soft" id="exportTeachersBtn"><i class="bi bi-download"></i> تصدير CSV</button>
+                <div class="d-flex gap-2 flex-wrap">
+                    <button class="btn-soft" id="exportTeachersBtn"><i class="bi bi-download"></i> تصدير CSV</button>
+                    <label class="btn-soft import-btn" dir="rtl"><i class="bi bi-upload"></i> استيراد CSV
+                        <input type="file" id="importTeachersFile" accept=".csv" style="display:none;">
+                    </label>
+                    <a class="btn-soft" href="/api/template/teachers" style="text-decoration:none;"><i class="bi bi-file-earmark-text"></i> نموذج</a>
+                </div>
             </div>
             <div class="table-wrap">
                 <div class="table-responsive">
@@ -1142,7 +1347,13 @@
         <div class="panel">
             <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
                 <div class="panel-title mb-0"><i class="bi bi-clipboard-data-fill"></i> سجل الدرجات</div>
-                <button class="btn-soft" id="exportGradesBtn"><i class="bi bi-download"></i> تصدير CSV</button>
+                <div class="d-flex gap-2 flex-wrap">
+                    <button class="btn-soft" id="exportGradesBtn"><i class="bi bi-download"></i> تصدير CSV</button>
+                    <label class="btn-soft import-btn" dir="rtl"><i class="bi bi-upload"></i> استيراد CSV
+                        <input type="file" id="importGradesFile" accept=".csv" style="display:none;">
+                    </label>
+                    <a class="btn-soft" href="/api/template/grades" style="text-decoration:none;"><i class="bi bi-file-earmark-text"></i> نموذج</a>
+                </div>
             </div>
             <div class="table-wrap">
                 <div class="table-responsive">
@@ -1206,6 +1417,10 @@
                 <div class="d-flex gap-2 flex-wrap">
                     <input type="date" class="form-control" id="aFilterDate" style="width: 220px;">
                     <button class="btn-soft" id="exportAttendanceBtn"><i class="bi bi-download"></i> تصدير CSV</button>
+                    <label class="btn-soft import-btn" dir="rtl"><i class="bi bi-upload"></i> استيراد CSV
+                        <input type="file" id="importAttendanceFile" accept=".csv" style="display:none;">
+                    </label>
+                    <a class="btn-soft" href="/api/template/attendance" style="text-decoration:none;"><i class="bi bi-file-earmark-text"></i> نموذج</a>
                 </div>
             </div>
             <div class="table-wrap">
@@ -1244,6 +1459,239 @@
         </div>
 
         <div id="reportOutput"></div>
+        {% endif %}
+
+        {% if page == 'settings' %}
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="panel mb-4">
+                    <div class="panel-title"><i class="bi bi-palette-fill"></i> الألوان</div>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">اللون الأساسي</label>
+                            <input type="color" class="form-control form-control-color" id="setPrimary" value="{{ c_primary }}" style="width:100%; height:56px;">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">اللون الداكن</label>
+                            <input type="color" class="form-control form-control-color" id="setPrimaryDark" value="{{ c_primary_dark }}" style="width:100%; height:56px;">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">اللون الثانوي</label>
+                            <input type="color" class="form-control form-control-color" id="setAccent" value="{{ c_accent }}" style="width:100%; height:56px;">
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2 flex-wrap mt-4">
+                        <button class="btn-primary-custom" id="saveThemeBtn"><i class="bi bi-check-lg"></i> حفظ الألوان</button>
+                        <button class="btn-soft" id="resetThemeBtn"><i class="bi bi-arrow-counterclockwise"></i> إعادة الافتراضي</button>
+                    </div>
+                    <div class="alert-custom mt-4">
+                        <i class="bi bi-info-circle"></i> يتم الحفظ في قاعدة البيانات وتطبيق التغيير على كل الصفحات.
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-title"><i class="bi bi-sliders"></i> الهوية العامة</div>
+                    <form id="identityForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">اسم الموقع / المدرسة</label>
+                                <input type="text" class="form-control" id="setSiteName" value="{{ site_name }}">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">العنوان الفرعي</label>
+                                <input type="text" class="form-control" id="setBrandSub" value="{{ brand_sub }}">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">اسم المدير</label>
+                                <input type="text" class="form-control" id="setAdminName" value="{{ admin_name }}">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">البريد الإلكتروني</label>
+                                <input type="email" class="form-control" id="setAdminEmail" value="{{ admin_email }}" dir="ltr">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary-custom mt-4"><i class="bi bi-check-lg"></i> حفظ الإعدادات</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="panel">
+                    <div class="panel-title"><i class="bi bi-eye-fill"></i> معاينة فورية</div>
+                    <div style="display:flex; flex-direction:column; gap:16px;">
+                        <div class="stat-icon violet" style="width:56px; height:56px;"><i class="bi bi-people-fill"></i></div>
+                        <button class="btn-primary-custom" style="pointer-events:none;">زر أساسي</button>
+                        <div><span class="tag violet">وسم زهري</span> <span class="tag green">وسم أخضر</span></div>
+                        <div class="bar-track"><div class="bar-fill" style="width:75%;"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel mt-4">
+            <div class="panel-title"><i class="bi bi-plus-square-fill"></i> الأقسام المخصصة</div>
+            <div class="table-wrap mb-4">
+                <div class="table-responsive">
+                    <table class="tbl">
+                        <thead><tr><th>القسم</th><th>عدد الحقول</th><th>إجراءات</th></tr></thead>
+                        <tbody>
+                            {% for s in custom_sections %}
+                            <tr>
+                                <td><i class="bi {{ s.icon }}"></i> {{ s.name }}</td>
+                                <td>{{ s.fields|length }}</td>
+                                <td><button class="btn-danger-soft" onclick="delSection({{ s.id }})"><i class="bi bi-trash-fill"></i></button></td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="3" style="text-align:center; color: var(--text-2);">لا توجد أقسام مخصصة بعد</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <form id="newSectionForm">
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">اسم القسم</label>
+                        <input type="text" class="form-control" id="newSectionName" placeholder="مثال: المكتبة">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">الأيقونة</label>
+                        <select class="form-select" id="newSectionIcon">
+                            <option value="bi-collection">مجموعة</option>
+                            <option value="bi-book">كتاب</option>
+                            <option value="bi-building">مبنى</option>
+                            <option value="bi-bus-front">حافلة</option>
+                            <option value="bi-cash-coin">مال</option>
+                            <option value="bi-calendar-event">حدث</option>
+                            <option value="bi-folder">مجلد</option>
+                            <option value="bi-people-fill">أشخاص</option>
+                        </select>
+                    </div>
+                </div>
+                <label class="form-label">الحقول</label>
+                <div id="fieldRows"></div>
+                <button type="button" class="btn-soft mt-2" id="addFieldBtn"><i class="bi bi-plus-lg"></i> إضافة حقل</button>
+                <div class="mt-4">
+                    <button type="submit" class="btn-primary-custom"><i class="bi bi-check-lg"></i> إنشاء القسم</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="panel mt-4">
+            <div class="panel-title"><i class="bi bi-database-fill-gear"></i> النسخ الاحتياطي والاستعادة</div>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <p class="form-label mb-2">تنزيل نسخة احتياطية من قاعدة البيانات</p>
+                    <a class="btn-primary-custom" href="/api/backup/download"><i class="bi bi-download"></i> تنزيل النسخة</a>
+                </div>
+                <div class="col-md-6">
+                    <p class="form-label mb-2">استعادة نسخة (سيستبدل البيانات الحالية)</p>
+                    <input type="file" class="form-control" id="restoreFile" accept=".db,.sqlite,.sqlite3">
+                    <button class="btn-soft mt-3" id="restoreBtn"><i class="bi bi-upload"></i> استعادة</button>
+                </div>
+            </div>
+            <div class="alert-custom mt-4">
+                <i class="bi bi-exclamation-triangle-fill"></i> الاستعادة تستبدل كل البيانات الحالية. احتفظ بنسخة قبل ذلك.
+            </div>
+        </div>
+
+        <div class="panel mt-4">
+            <div class="panel-title"><i class="bi bi-file-earmark-spreadsheet"></i> نماذج CSV للاستيراد</div>
+            <div class="d-flex gap-2 flex-wrap">
+                <a class="btn-soft" href="/api/template/students" style="text-decoration:none;"><i class="bi bi-people-fill"></i> الطلاب</a>
+                <a class="btn-soft" href="/api/template/teachers" style="text-decoration:none;"><i class="bi bi-person-badge-fill"></i> المعلمون</a>
+                <a class="btn-soft" href="/api/template/grades" style="text-decoration:none;"><i class="bi bi-clipboard-data-fill"></i> الدرجات</a>
+                <a class="btn-soft" href="/api/template/attendance" style="text-decoration:none;"><i class="bi bi-check2-square"></i> الحضور</a>
+            </div>
+            <div class="alert-custom mt-4">
+                <i class="bi bi-info-circle"></i> نزّل النموذج، عدّله في Excel، ثم ارفعه من صفحة القسم المخصص.
+            </div>
+        </div>
+        {% endif %}
+
+        {% if page == 'profile' %}
+        <div class="panel mb-4">
+            <div class="profile-head">
+                <img class="profile-avatar" src="{{ admin_avatar or ('https://ui-avatars.com/api/?name=' ~ (admin_name|replace(' ', '+')) ~ '&background=ec4899&color=fff&bold=true') }}" alt="Admin">
+                <div>
+                    <div class="profile-name">{{ admin_name }}</div>
+                    <div class="profile-role">مدير النظام</div>
+                    <div class="profile-email">{{ admin_email }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title"><i class="bi bi-shield-lock-fill"></i> تغيير كلمة المرور</div>
+            <form id="passwordForm">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">كلمة المرور الحالية</label>
+                        <input type="password" class="form-control" id="oldPass">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">كلمة المرور الجديدة</label>
+                        <input type="password" class="form-control" id="newPass">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">تأكيد كلمة المرور</label>
+                        <input type="password" class="form-control" id="confirmPass">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary-custom mt-4"><i class="bi bi-check-lg"></i> تحديث كلمة المرور</button>
+            </form>
+        </div>
+        {% endif %}
+
+        {% if page == 'activity' %}
+        <div class="panel">
+            <div class="panel-title"><i class="bi bi-clock-history"></i> سجل النشاط</div>
+            <div class="table-wrap">
+                <div class="table-responsive">
+                    <table class="tbl">
+                        <thead><tr><th>#</th><th>الإجراء</th><th>التاريخ</th></tr></thead>
+                        <tbody id="activityBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if page == 'custom_section' %}
+        <div class="panel mb-4">
+            <div class="panel-title"><i class="bi {{ section.icon }}"></i> إضافة إلى {{ section.name }}</div>
+            <form id="recForm">
+                <div class="row g-3">
+                    {% for f in section.fields %}
+                    <div class="col-md-4">
+                        <label class="form-label">{{ f.label }}</label>
+                        <input type="{{ 'number' if f.type == 'number' else ('date' if f.type == 'date' else 'text') }}" class="form-control" data-field="{{ f.key }}">
+                    </div>
+                    {% endfor %}
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit" class="btn-primary-custom w-100"><i class="bi bi-plus-lg"></i> إضافة</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="panel">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                <div class="panel-title mb-0"><i class="bi bi-table"></i> سجل {{ section.name }}</div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <input type="text" class="form-control" id="recSearch" placeholder="بحث..." style="width: 220px;">
+                    <button class="btn-soft" id="exportRecBtn"><i class="bi bi-download"></i> تصدير CSV</button>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <div class="table-responsive">
+                    <table class="tbl">
+                        <thead><tr>{% for f in section.fields %}<th>{{ f.label }}</th>{% endfor %}<th>إجراءات</th></tr></thead>
+                        <tbody id="recBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
         {% endif %}
 
     </main>
@@ -1306,7 +1754,7 @@
             sidebarLogo.src = (theme === 'dark') ? darkSrc : lightSrc;
         }
 
-        const savedTheme = localStorage.getItem('theme') || 'light';
+        const savedTheme = localStorage.getItem('theme') || 'dark';
         htmlEl.setAttribute('data-theme', savedTheme);
         themeIcon.className = savedTheme === 'dark' ? 'bi bi-moon-stars' : 'bi bi-sun';
         updateLogo(savedTheme);
@@ -1325,6 +1773,46 @@
         menuToggle.addEventListener('click', () => {
             sidebar.classList.toggle('open');
         });
+
+        // ====== طيّ / إظهار القائمة الجانبية (سطح المكتب) ======
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebarToggleIcon = document.getElementById('sidebarToggleIcon');
+
+        function updateSidebarToggleIcon(hidden) {
+            if (sidebarToggleIcon) {
+                sidebarToggleIcon.className = hidden
+                    ? 'bi bi-layout-sidebar-inset-reverse'
+                    : 'bi bi-layout-sidebar-reverse';
+            }
+        }
+
+        function applySidebarState() {
+            const hidden = localStorage.getItem('sidebarHidden') === '1';
+            document.body.classList.toggle('sidebar-hidden', hidden);
+            updateSidebarToggleIcon(hidden);
+        }
+
+        if (sidebarToggle) {
+            sidebarToggle.addEventListener('click', () => {
+                const willHide = !document.body.classList.contains('sidebar-hidden');
+                document.body.classList.toggle('sidebar-hidden', willHide);
+                localStorage.setItem('sidebarHidden', willHide ? '1' : '0');
+                updateSidebarToggleIcon(willHide);
+            });
+        }
+        applySidebarState();
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b' && window.innerWidth > 992) {
+                e.preventDefault();
+                if (sidebarToggle) sidebarToggle.click();
+            }
+        });
+
+        const printBtn = document.getElementById('printBtn');
+        if (printBtn) {
+            printBtn.addEventListener('click', () => window.print());
+        }
 
         document.addEventListener('click', (e) => {
             if (window.innerWidth <= 992) {
@@ -1385,26 +1873,68 @@
             document.getElementById('stTeachers').textContent = data.teachers;
             document.getElementById('stPresent').textContent = data.present_today;
             document.getElementById('stAbsent').textContent = data.absent_today;
-            document.getElementById('stClasses').textContent = data.classes;
-            document.getElementById('stGrades').textContent = data.grades;
 
+            // توزيع الطلاب حسب الصف
             const dist = document.getElementById('gradeDist');
             if (!data.by_grade.length) {
                 dist.innerHTML = '<div class="alert-custom"><i class="bi bi-info-circle"></i> لا توجد بيانات بعد</div>';
             } else {
                 const max = Math.max(...data.by_grade.map(x => x.count));
                 dist.innerHTML = data.by_grade.map(g => `
-                    <div style="margin-bottom: 22px;">
-                        <div class="d-flex justify-content-between" style="font-size: 1.1rem; margin-bottom: 10px; font-weight: 800;">
+                    <div style="margin-bottom: 16px;">
+                        <div class="d-flex justify-content-between" style="font-size: 1rem; margin-bottom: 6px; font-weight: 800;">
                             <span>${esc(g.grade)}</span>
                             <span style="color: var(--primary);">${g.count}</span>
                         </div>
-                        <div style="height: 12px; background: var(--bg); border-radius: 6px; overflow: hidden;">
-                            <div style="height: 100%; background: var(--primary-gradient); width: ${(g.count / max * 100).toFixed(0)}%; border-radius: 6px; transition: width 0.8s;"></div>
-                        </div>
+                        <div class="bar-track"><div class="bar-fill" style="width: ${(g.count / max * 100).toFixed(0)}%"></div></div>
                     </div>
                 `).join('');
             }
+
+            // حضور اليوم مقابل الغياب (دونات)
+            const att = document.getElementById('attChart');
+            const present = data.present_today || 0;
+            const absent = data.absent_today || 0;
+            const total = present + absent;
+            const pct = total ? Math.round(present / total * 100) : 0;
+            const donutBg = total
+                ? `conic-gradient(var(--green) 0 ${pct}%, var(--red) ${pct}% 100%)`
+                : 'conic-gradient(var(--border) 0 100%)';
+            att.innerHTML = `
+                <div class="donut-wrap">
+                    <div class="donut" style="background: ${donutBg};">
+                        <div class="donut-center"><span>${total ? pct + '%' : '—'}</span><small>نسبة الحضور</small></div>
+                    </div>
+                    <div class="legend">
+                        <div><span class="dot green"></span> حاضر: ${present}</div>
+                        <div><span class="dot red"></span> غائب: ${absent}</div>
+                    </div>
+                </div>
+            `;
+
+            // مؤشرات عامة (حصص / درجات)
+            const gen = document.getElementById('genChart');
+            const ref = Math.max(data.classes || 0, data.grades || 0, 1);
+            gen.innerHTML = `
+                <div style="margin-bottom: 16px;">
+                    <div class="d-flex justify-content-between" style="font-size: 1rem; margin-bottom: 6px; font-weight: 800;">
+                        <span>الحصص</span><span style="color: var(--yellow);">${data.classes}</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill yellow" style="width: ${(data.classes / ref * 100).toFixed(0)}%"></div></div>
+                </div>
+                <div>
+                    <div class="d-flex justify-content-between" style="font-size: 1rem; margin-bottom: 6px; font-weight: 800;">
+                        <span>الدرجات المسجلة</span><span style="color: var(--primary);">${data.grades}</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" style="width: ${(data.grades / ref * 100).toFixed(0)}%"></div></div>
+                </div>
+            `;
+
+            // بيانات العام الدراسي
+            document.getElementById('yYear').textContent = data.year || new Date().getFullYear();
+            document.getElementById('yAtt').textContent = (data.attendance_days || 0) + ' مرة';
+            document.getElementById('yGrades').textContent = data.grades + ' مرة';
+            document.getElementById('yClasses').textContent = data.classes;
         }
         loadStats();
         {% endif %}
@@ -1514,6 +2044,21 @@
             window.location.href = '/api/export/students';
         });
 
+        document.getElementById('importStudentsFile').addEventListener('change', async (e) => {
+            const f = e.target.files[0];
+            if (!f) return;
+            const fd = new FormData();
+            fd.append('file', f);
+            try {
+                const res = await fetch('/api/import/students', { method: 'POST', body: fd }).then(r => r.json());
+                if (res.success) { toast('تم استيراد ' + res.added + ' طالب'); loadStudents(); }
+                else toast(res.error || 'فشل', 'error');
+            } catch (err) {
+                toast('تعذر قراءة الملف', 'error');
+            }
+            e.target.value = '';
+        });
+
         loadStudents();
         {% endif %}
 
@@ -1564,6 +2109,21 @@
 
         document.getElementById('exportTeachersBtn').addEventListener('click', () => {
             window.location.href = '/api/export/teachers';
+        });
+
+        document.getElementById('importTeachersFile').addEventListener('change', async (e) => {
+            const f = e.target.files[0];
+            if (!f) return;
+            const fd = new FormData();
+            fd.append('file', f);
+            try {
+                const res = await fetch('/api/import/teachers', { method: 'POST', body: fd }).then(r => r.json());
+                if (res.success) { toast('تم استيراد ' + res.added + ' معلم'); loadTeachers(); }
+                else toast(res.error || 'فشل', 'error');
+            } catch (err) {
+                toast('تعذر قراءة الملف', 'error');
+            }
+            e.target.value = '';
         });
 
         loadTeachers();
@@ -1684,6 +2244,23 @@
             window.location.href = '/api/export/grades';
         });
 
+        document.getElementById('importGradesFile').addEventListener('change', async (e) => {
+            const f = e.target.files[0];
+            if (!f) return;
+            const fd = new FormData();
+            fd.append('file', f);
+            try {
+                const res = await fetch('/api/import/grades', { method: 'POST', body: fd }).then(r => r.json());
+                if (res.success) {
+                    toast('تم استيراد ' + res.added + ' درجة' + (res.skipped ? ' (تخطي ' + res.skipped + ')' : ''));
+                    loadGrades();
+                } else toast(res.error || 'فشل', 'error');
+            } catch (err) {
+                toast('تعذر قراءة الملف', 'error');
+            }
+            e.target.value = '';
+        });
+
         fillStudents();
         loadGrades();
         {% endif %}
@@ -1743,6 +2320,23 @@
         document.getElementById('aFilterDate').addEventListener('change', loadAttendance);
         document.getElementById('exportAttendanceBtn').addEventListener('click', () => {
             window.location.href = '/api/export/attendance';
+        });
+
+        document.getElementById('importAttendanceFile').addEventListener('change', async (e) => {
+            const f = e.target.files[0];
+            if (!f) return;
+            const fd = new FormData();
+            fd.append('file', f);
+            try {
+                const res = await fetch('/api/import/attendance', { method: 'POST', body: fd }).then(r => r.json());
+                if (res.success) {
+                    toast('تم استيراد ' + res.added + ' سجل' + (res.skipped ? ' (تخطي ' + res.skipped + ')' : ''));
+                    loadAttendance();
+                } else toast(res.error || 'فشل', 'error');
+            } catch (err) {
+                toast('تعذر قراءة الملف', 'error');
+            }
+            e.target.value = '';
         });
 
         const today = new Date().toISOString().split('T')[0];
@@ -1834,6 +2428,257 @@
         });
 
         fillReportStudents();
+        {% endif %}
+
+        {% if page == 'settings' %}
+        function hexToRgb(hex) {
+            const h = (hex || '#000000').replace('#', '');
+            const big = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+            const n = parseInt(big, 16);
+            return ((n >> 16) & 255) + ', ' + ((n >> 8) & 255) + ', ' + (n & 255);
+        }
+
+        function applyPrimary(hex, darkHex) {
+            const root = document.documentElement;
+            root.style.setProperty('--primary', hex);
+            root.style.setProperty('--primary-dark', darkHex);
+            root.style.setProperty('--primary-rgb', hexToRgb(hex));
+            root.style.setProperty('--primary-gradient', 'linear-gradient(135deg, ' + hex + ' 0%, ' + darkHex + ' 100%)');
+        }
+
+        const setPrimary = document.getElementById('setPrimary');
+        const setPrimaryDark = document.getElementById('setPrimaryDark');
+        const setAccent = document.getElementById('setAccent');
+
+        setPrimary.addEventListener('input', () => applyPrimary(setPrimary.value, setPrimaryDark.value));
+        setPrimaryDark.addEventListener('input', () => applyPrimary(setPrimary.value, setPrimaryDark.value));
+        setAccent.addEventListener('input', () => document.documentElement.style.setProperty('--green', setAccent.value));
+
+        document.getElementById('saveThemeBtn').addEventListener('click', async () => {
+            const res = await api('/api/settings', {
+                method: 'POST',
+                body: JSON.stringify({
+                    primary_color: setPrimary.value,
+                    primary_dark: setPrimaryDark.value,
+                    accent_color: setAccent.value
+                })
+            });
+            if (res.success) toast('تم حفظ الألوان'); else toast('فشل الحفظ', 'error');
+        });
+
+        document.getElementById('resetThemeBtn').addEventListener('click', async () => {
+            const res = await api('/api/settings', { method: 'POST', body: JSON.stringify({ reset_theme: true }) });
+            if (res.success) { toast('تمت إعادة الألوان للافتراضي'); setTimeout(() => window.location.reload(), 700); }
+        });
+
+        document.getElementById('identityForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const res = await api('/api/settings', {
+                method: 'POST',
+                body: JSON.stringify({
+                    site_name: document.getElementById('setSiteName').value.trim(),
+                    brand_sub: document.getElementById('setBrandSub').value.trim(),
+                    admin_name: document.getElementById('setAdminName').value.trim(),
+                    admin_email: document.getElementById('setAdminEmail').value.trim()
+                })
+            });
+            if (res.success) { toast('تم حفظ الإعدادات'); setTimeout(() => window.location.reload(), 700); }
+            else toast('فشل الحفظ', 'error');
+        });
+
+        // ====== الأقسام المخصصة ======
+        function addFieldRow() {
+            const wrap = document.getElementById('fieldRows');
+            if (!wrap) return;
+            const row = document.createElement('div');
+            row.className = 'row g-2 mb-2 field-row';
+            row.innerHTML = `
+                <div class="col-md-5"><input class="form-control" placeholder="اسم الحقل" data-label></div>
+                <div class="col-md-4"><select class="form-select" data-type>
+                    <option value="text">نص</option>
+                    <option value="number">رقم</option>
+                    <option value="date">تاريخ</option>
+                </select></div>
+                <div class="col-md-3"><button type="button" class="btn-danger-soft w-100" data-remove><i class="bi bi-x-lg"></i> حذف</button></div>
+            `;
+            row.querySelector('[data-remove]').addEventListener('click', () => row.remove());
+            wrap.appendChild(row);
+        }
+
+        const addFieldBtn = document.getElementById('addFieldBtn');
+        if (addFieldBtn) {
+            addFieldBtn.addEventListener('click', addFieldRow);
+            if (!document.querySelector('.field-row')) addFieldRow();
+        }
+
+        const newSectionForm = document.getElementById('newSectionForm');
+        if (newSectionForm) {
+            newSectionForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const name = document.getElementById('newSectionName').value.trim();
+                const icon = document.getElementById('newSectionIcon').value;
+                const fields = Array.from(document.querySelectorAll('.field-row')).map(row => ({
+                    label: row.querySelector('[data-label]').value.trim(),
+                    type: row.querySelector('[data-type]').value
+                })).filter(f => f.label);
+                if (!name) { toast('أدخل اسم القسم', 'error'); return; }
+                if (!fields.length) { toast('أضف حقلًا واحدًا على الأقل', 'error'); return; }
+                const res = await api('/api/sections', { method: 'POST', body: JSON.stringify({ name, icon, fields }) });
+                if (res.success) { toast('تم إنشاء القسم بنجاح'); setTimeout(() => window.location.reload(), 700); }
+                else toast(res.error || 'فشل', 'error');
+            });
+        }
+
+        window.delSection = async function (id) {
+            if (!confirm('حذف هذا القسم وكل سجلاته؟')) return;
+            const res = await api('/api/sections/' + id, { method: 'DELETE' });
+            if (res.success) { toast('تم حذف القسم'); setTimeout(() => window.location.reload(), 700); }
+        };
+
+        // ====== النسخ الاحتياطي والاستعادة ======
+        const restoreBtn = document.getElementById('restoreBtn');
+        if (restoreBtn) {
+            restoreBtn.addEventListener('click', async () => {
+                const f = document.getElementById('restoreFile').files[0];
+                if (!f) { toast('اختر ملف النسخة أولاً', 'error'); return; }
+                if (!confirm('الاستعادة ستستبدل كل البيانات الحالية. متابعة؟')) return;
+                const fd = new FormData();
+                fd.append('file', f);
+                try {
+                    const res = await fetch('/api/backup/restore', { method: 'POST', body: fd }).then(r => r.json());
+                    if (res.success) { toast('تمت الاستعادة'); setTimeout(() => window.location.reload(), 900); }
+                    else toast(res.error || 'فشل', 'error');
+                } catch (err) {
+                    toast('تعذر رفع الملف', 'error');
+                }
+            });
+        }
+        {% endif %}
+
+        {% if page == 'profile' %}
+        document.getElementById('passwordForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const oldPass = document.getElementById('oldPass').value;
+            const newPass = document.getElementById('newPass').value;
+            const confirmPass = document.getElementById('confirmPass').value;
+            if (!oldPass || !newPass) { toast('أكمل الحقول المطلوبة', 'error'); return; }
+            if (newPass !== confirmPass) { toast('كلمتا المرور غير متطابقتين', 'error'); return; }
+            if (newPass.length < 4) { toast('كلمة المرور الجديدة قصيرة جدًا', 'error'); return; }
+            const res = await api('/api/profile/password', {
+                method: 'POST',
+                body: JSON.stringify({ old_password: oldPass, new_password: newPass })
+            });
+            if (res.success) { toast('تم تحديث كلمة المرور'); e.target.reset(); }
+            else toast(res.error || 'فشل', 'error');
+        });
+        {% endif %}
+
+        {% if page == 'activity' %}
+        async function loadActivity() {
+            const data = await api('/api/activity');
+            const body = document.getElementById('activityBody');
+            if (!data.success || !data.logs.length) {
+                body.innerHTML = '<tr><td colspan="3" style="text-align:center; color: var(--text-2); padding: 50px;">لا يوجد نشاط بعد</td></tr>';
+                return;
+            }
+            body.innerHTML = data.logs.map((l, i) => `
+                <tr>
+                    <td style="color: var(--text-2); font-weight: 800;">${data.logs.length - i}</td>
+                    <td><span class="tag violet">${esc(l.action)}</span></td>
+                    <td style="font-family: monospace; direction: ltr; color: var(--text-2);">${esc(l.created_at || '—')}</td>
+                </tr>
+            `).join('');
+        }
+        loadActivity();
+        {% endif %}
+
+        {% if page == 'custom_section' %}
+        const sectionId = {{ section.id }};
+        const sectionFields = {{ section.fields|tojson }};
+        let allRecords = [];
+
+        function renderRecords() {
+            const q = (document.getElementById('recSearch').value || '').trim().toLowerCase();
+            const body = document.getElementById('recBody');
+            let recs = allRecords;
+            if (q) {
+                recs = recs.filter(rec => sectionFields.some(f =>
+                    String(rec.data[f.key] != null ? rec.data[f.key] : '').toLowerCase().includes(q)
+                ));
+            }
+            if (!recs.length) {
+                body.innerHTML = '<tr><td colspan="' + (sectionFields.length + 1) + '" style="text-align:center; color: var(--text-2); padding: 50px; font-size: 1.1rem; font-weight: 700;">لا توجد سجلات</td></tr>';
+                return;
+            }
+            body.innerHTML = recs.map(rec => {
+                const cells = sectionFields.map(f => {
+                    const val = rec.data[f.key];
+                    return '<td>' + esc(val != null && val !== '' ? val : '—') + '</td>';
+                }).join('');
+                return '<tr>' + cells + '<td><button class="btn-edit-soft" onclick="editRecord(' + rec.id + ')"><i class="bi bi-pencil-fill"></i></button> <button class="btn-danger-soft" onclick="delRecord(' + rec.id + ')"><i class="bi bi-trash-fill"></i></button></td></tr>';
+            }).join('');
+        }
+
+        async function loadRecords() {
+            const data = await api('/api/sections/' + sectionId + '/records');
+            allRecords = (data.success && data.records) ? data.records : [];
+            renderRecords();
+        }
+
+        document.getElementById('recSearch').addEventListener('input', renderRecords);
+        document.getElementById('exportRecBtn').addEventListener('click', () => {
+            window.location.href = '/api/export/section/' + sectionId;
+        });
+
+        document.getElementById('recForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {};
+            document.querySelectorAll('#recForm [data-field]').forEach(inp => {
+                payload[inp.dataset.field] = inp.value.trim();
+            });
+            const firstKey = sectionFields.length ? sectionFields[0].key : null;
+            if (firstKey && !payload[firstKey]) { toast('أكمل الحقل الأول على الأقل', 'error'); return; }
+            const res = await api('/api/sections/' + sectionId + '/records', {
+                method: 'POST',
+                body: JSON.stringify({ data: payload })
+            });
+            if (res.success) { toast('تمت الإضافة'); e.target.reset(); loadRecords(); }
+            else toast(res.error || 'فشل', 'error');
+        });
+
+        window.delRecord = async function (id) {
+            if (!confirm('حذف هذا السجل؟')) return;
+            const res = await api('/api/sections/' + sectionId + '/records/' + id, { method: 'DELETE' });
+            if (res.success) { toast('تم الحذف'); loadRecords(); }
+        };
+
+        window.editRecord = function (id) {
+            const rec = allRecords.find(r => r.id === id);
+            if (!rec) return;
+            const modal = document.getElementById('editModal');
+            document.getElementById('modalTitle').textContent = 'تعديل سجل';
+            let html = '<div class="row g-3">';
+            sectionFields.forEach(f => {
+                const val = rec.data[f.key] != null ? rec.data[f.key] : '';
+                const type = f.type === 'number' ? 'number' : (f.type === 'date' ? 'date' : 'text');
+                html += '<div class="col-md-6"><label class="form-label">' + esc(f.label) + '</label><input type="' + type + '" class="form-control" id="ed_' + f.key + '" value="' + esc(val) + '"></div>';
+            });
+            html += '<div class="col-12 mt-4"><button class="btn-primary-custom w-100" id="saveRec"><i class="bi bi-check-lg"></i> حفظ التعديلات</button></div></div>';
+            document.getElementById('modalContent').innerHTML = html;
+            modal.classList.add('active');
+            document.getElementById('saveRec').onclick = async () => {
+                const payload = {};
+                sectionFields.forEach(f => { payload[f.key] = document.getElementById('ed_' + f.key).value.trim(); });
+                const res = await api('/api/sections/' + sectionId + '/records/' + id, {
+                    method: 'PUT',
+                    body: JSON.stringify({ data: payload })
+                });
+                if (res.success) { toast('تم التحديث'); modal.classList.remove('active'); loadRecords(); }
+                else toast(res.error || 'فشل', 'error');
+            };
+        };
+
+        loadRecords();
         {% endif %}
 
         // ====== إغلاق النافذة المنبثقة ======
